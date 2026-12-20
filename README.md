@@ -30,12 +30,12 @@ Use MySQL 8, PHP 8.2 or later with the `pdo_mysql` extension, Composer, Node.js 
 Start the MySQL server. In the MySQL client or Workbench, run the following statement with an account that can create databases.
 
 ```sql
-CREATE DATABASE velo_dine
+CREATE DATABASE restopos_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 ```
 
-Use a local MySQL account with permission to create and alter tables and read and write data in `velo_dine`. Keep the development database separate from production.
+Use a local MySQL account with permission to create and alter tables and read and write data in `restopos_db`. Keep the development database separate from production.
 
 ### 2. Configure the Laravel API
 
@@ -54,12 +54,12 @@ In `backend/.env`, replace the existing `DB_CONNECTION` value and uncomment the 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=velo_dine
+DB_DATABASE=restopos_db
 DB_USERNAME=your_mysql_user
 DB_PASSWORD="your_mysql_password"
 ```
 
-Clear cached configuration and verify that Laravel connects to MySQL and shows the `velo_dine` database before running migrations.
+Clear cached configuration and verify that Laravel connects to MySQL and shows the `restopos_db` database before running migrations.
 
 ```bash
 php artisan config:clear
