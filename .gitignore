@@ -1,0 +1,40 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+auth.json
+.npmrc
+
+# Dependencies and generated assets
+node_modules/
+vendor/
+dist/
+coverage/
+backend/public/build/
+backend/public/hot
+backend/public/storage
+backend/bootstrap/cache/*
+!backend/bootstrap/cache/.gitignore
+
+# Local records, uploaded documents and runtime data
+*.sqlite*
+*.db
+*.sql
+*.sql.gz
+*.log
+staff_docs/
+backend/storage/app/private/**
+backend/storage/app/public/**
+backend/storage/framework/sessions/**
+backend/storage/framework/views/**
+backend/storage/framework/cache/data/**
+backend/storage/logs/**
+!**/.gitignore
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
