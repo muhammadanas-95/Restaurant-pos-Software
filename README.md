@@ -2,7 +2,7 @@
 
 A restaurant point-of-sale system for taking orders, coordinating kitchen service and managing the dining floor. The React terminal and Laravel API share the same order records, so a table transfer, kitchen update or payment can be traced back to an order.
 
-**React 19 · TypeScript · Vite · Tailwind CSS · Laravel 12 · Sanctum**
+**React 19 · TypeScript · Vite · Tailwind CSS · Laravel 12 · Sanctum · MySQL**
 
 ## From counter to kitchen
 
@@ -23,9 +23,23 @@ A restaurant point-of-sale system for taking orders, coordinating kitchen servic
 
 ## Local development
 
-Use Node.js 22.12 or later, npm, PHP 8.2 or later with the appropriate database driver, and Composer. Start each terminal in the repository root. Use a fresh, isolated development database.
+Use MySQL 8, PHP 8.2 or later with the `pdo_mysql` extension, Composer, Node.js 22.12 or later and npm. Start each terminal in the repository root.
 
-### 1. Prepare the API
+### 1. Create a local MySQL database
+
+Start the MySQL server. In the MySQL client or Workbench, run the following statement with an account that can create databases.
+
+```sql
+CREATE DATABASE velo_dine
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+```
+
+Use a local MySQL account with permission to create and alter tables and read and write data in `velo_dine`. Keep the development database separate from production.
+
+### 2. Configure the Laravel API
+
+From a fresh clone, install the PHP dependencies and create a local environment file. If you already have a working `backend/.env`, keep it and its application key.
 
 ```bash
 cd backend
@@ -34,11 +48,33 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Set the database connection in `backend/.env`. The example uses SQLite. If using SQLite, create an empty `backend/database/database.sqlite` file before migrating.
+In `backend/.env`, replace the existing `DB_CONNECTION` value and uncomment the remaining database settings. Replace the username and password placeholders with your local MySQL credentials. Keep `.env` out of version control.
 
-> **Database setup**
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=velo_dine
+DB_USERNAME=your_mysql_user
+DB_PASSWORD="your_mysql_password"
+```
+
+Clear cached configuration and verify that Laravel connects to MySQL and shows the `velo_dine` database before running migrations.
+
+```bash
+php artisan config:clear
+php artisan db:show
+```
+
+### 3. Prepare the schema and start the API
+
+> **Migration notes**
 >
-> The supplied migrations do not reproduce the complete working schema. For example, the stock and user permission migrations create only IDs and timestamps, and a staff table migration is missing. The product seeder also refers to the earlier category field. Reconcile these differences with the intended schema before relying on staff, inventory or permission workflows. Avoid running the full demo seeder against a live database.
+> The supplied migrations do not reproduce the complete working schema. The stock and user permission migrations create only IDs and timestamps, the staff table migration is missing, and the product seeder still uses the earlier category field.
+>
+> MySQL may also reject the change to `orders.merged_into_table_id` because the [earlier migration](backend/database/migrations/2026_03_16_000001_add_order_tracking_fields.php) defines a foreign key and the [later migration](backend/database/migrations/2026_03_19_183049_change_merged_into_table_id_to_string.php) changes its type to a string. Reconcile the migrations with the intended schema before using a fresh database for the full application.
+
+Run the following commands from `backend/` on the development database. If a migration fails, stop and review the error before starting the API.
 
 ```bash
 php artisan migrate
@@ -48,7 +84,7 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 The [API health endpoint](http://127.0.0.1:8000/up) checks that Laravel starts. Access to individual modules depends on the authenticated user's permissions.
 
-### 2. Start the terminal
+### 4. Start the POS frontend
 
 ```bash
 cd frontend
