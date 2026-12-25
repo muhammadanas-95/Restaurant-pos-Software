@@ -109,7 +109,7 @@ export default function App() {
   return (
     <div className="flex h-screen bg-[#F8F9FA] font-sans text-[#2C3E50] antialiased">
       {/* Sidebar Section */}
-      <aside className={`fixed lg:relative z-50 w-64 h-full bg-[#1A1F2E] border-r border-[#2C3E50]/20 flex flex-col transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+      <aside className={`fixed top-0 left-0 z-50 w-64 h-full bg-[#1A1F2E] border-r border-[#2C3E50]/20 flex flex-col transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="p-6 font-bold text-xl tracking-tight flex items-center gap-2 border-b border-[#2C3E50]/20 text-white">
             <div className="p-2 bg-[#D4A574] text-[#1A1F2E] rounded-lg"><ChefHat size={20}/></div>
             VELO DINE
@@ -147,7 +147,7 @@ export default function App() {
       {/* Main Area */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <header className="h-16 bg-white border-b border-[#E0E0E0] flex items-center justify-between px-8 shrink-0">
-           <button onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 text-[#2C3E50] hover:bg-[#F8F9FA] rounded-lg"><MenuIconLucide/></button>
+           <button onClick={() => setSidebarOpen(true)} aria-label="Open menu" className="p-2 text-[#2C3E50] hover:bg-[#F8F9FA] rounded-lg"><MenuIconLucide/></button>
            <div className="flex items-center gap-4 ml-auto">
              <div className="flex items-center gap-2 px-3 py-1 bg-[#27AE60]/10 text-[#27AE60] rounded-full border border-[#27AE60]/20">
                 <div className="size-1.5 bg-[#27AE60] rounded-full animate-pulse"/>
@@ -162,7 +162,7 @@ export default function App() {
       </main>
 
       {isSidebarOpen && (
-        <div className="fixed inset-0 bg-[#1A1F2E]/40 backdrop-blur-sm z-40 lg:hidden" onClick={() => setSidebarOpen(false)} />
+        <div className="fixed inset-0 bg-[#1A1F2E]/40 backdrop-blur-sm z-40" onClick={() => setSidebarOpen(false)} />
       )}
     </div>
   );
