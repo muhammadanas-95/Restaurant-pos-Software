@@ -44,12 +44,12 @@ const StaffCard = ({ member, onEdit, onDelete, onView }: any) => {
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3 flex-1">
           <div className="w-12 h-12 bg-gradient-to-br from-primary to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
-            {member.name?.charAt(0)?.toUpperCase() || 'S'}
+            {member.full_name?.charAt(0)?.toUpperCase() || 'S'}
           </div>
           <div className="flex-1">
-            <h3 className="font-bold text-slate-900 text-sm leading-tight">{member.name}</h3>
-            <p className={`text-[11px] font-bold px-2 py-0.5 rounded-full border w-fit mt-1 ${getRoleColor(member.role)}`}>
-              {member.role?.toUpperCase() || 'STAFF'}
+            <h3 className="font-bold text-slate-900 text-sm leading-tight">{member.full_name}</h3>
+            <p className={`text-[11px] font-bold px-2 py-0.5 rounded-full border w-fit mt-1 ${getRoleColor(member.role?.role_name)}`}>
+              {member.role?.role_name?.toUpperCase() || 'STAFF'}
             </p>
           </div>
         </div>
@@ -66,10 +66,10 @@ const StaffCard = ({ member, onEdit, onDelete, onView }: any) => {
             <span className="truncate">{member.email}</span>
           </div>
         )}
-        {member.phone && (
+        {member.phone_number && (
           <div className="flex items-center gap-2 text-xs text-slate-600">
             <Phone size={13} className="text-slate-400" />
-            <span>{member.phone}</span>
+            <span>{member.phone_number}</span>
           </div>
         )}
         {member.department && (
@@ -233,9 +233,9 @@ export default function StaffManagement() {
 
   // Filter staff data
   const filteredStaff = staffData?.data?.filter((member: any) => {
-    const matchesSearch = member.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    const matchesSearch = member.full_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          member.email?.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesRole = filterRole === 'all' || member.role?.toLowerCase() === filterRole.toLowerCase();
+    const matchesRole = filterRole === 'all' || member.role?.role_name?.toLowerCase() === filterRole.toLowerCase();
     const matchesStatus = filterStatus === 'all' || member.status?.toLowerCase() === filterStatus.toLowerCase();
     return matchesSearch && matchesRole && matchesStatus;
   }) || [];
