@@ -72,12 +72,12 @@ export const KitchenHeader: React.FC<HeaderProps> = ({
         
         <div className="hidden sm:flex items-center gap-3 border-l border-white/10 pl-4 md:pl-6">
           <div className="text-right">
-            <p className="text-[10px] font-black uppercase text-white">Chef Ali</p>
+            <p className="text-[10px] font-black uppercase text-white">Chef Anas</p>
             <p className="text-[9px] text-primary font-bold uppercase italic leading-none">Head Chef</p>
           </div>
          <img 
-            src="https://ui-avatars.com/api/?name=Ali+Hassan&background=10b981&color=fff" 
-            alt="Chef Ali" 
+            src="https://ui-avatars.com/api/?name=Anas&background=10b981&color=fff" 
+            alt="Chef Anas" 
             className="w-full h-full object-cover" 
             />
       </div>
