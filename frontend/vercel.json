@@ -1,5 +1,6 @@
 {
   "framework": "vite",
+  "installCommand": "npm ci --ignore-scripts",
   "buildCommand": "VITE_DEMO=true VITE_API_BASE_URL=/api npx vite build",
   "rewrites": [
     {
