@@ -121,7 +121,7 @@ export default function RoleAuthModal({ role, onClose, refreshData }: any) {
                   <input 
                     type="text" value={userName} onChange={e => setUserName(e.target.value)}
                     className="w-full pl-12 pr-4 py-3 bg-slate-50 border-2 border-slate-100 focus:border-slate-900 rounded-2xl outline-none font-bold text-sm transition-all"
-                    placeholder="Ali Hassan"
+                    placeholder="Muhammad Anas"
                   />
                 </div>
               </div>
