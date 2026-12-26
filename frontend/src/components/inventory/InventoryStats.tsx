@@ -2,7 +2,7 @@ import React from 'react';
 import { Package, AlertCircle, Truck, FileText } from 'lucide-react';
 
 export const InventoryStats = ({ inventory }: { inventory: any[] }) => {
-  const lowStockCount = inventory.filter(i => i.isLow).length;
+  const lowStockCount = inventory.filter(i => i.status === 'low_stock' || i.status === 'out_of_stock').length;
   
   const stats = [
     { label: 'Total Active Ingredients', value: inventory.length, change: '+0%', icon: Package, color: 'bg-primary', lightColor: 'bg-primary/10' },
