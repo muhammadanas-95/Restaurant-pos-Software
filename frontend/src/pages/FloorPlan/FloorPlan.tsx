@@ -103,6 +103,40 @@ export default function FloorPlanPage({ onStartOrder, canManageLayout, canCreate
     }
   };
 
+  // Runs a table operation, then refreshes the floor. Failures keep the modal open.
+  const runOperation = async (url: string, body: object, onDone: (data: any) => void) => {
+    if (!canCreateOrder) return;
+    try {
+      const res = await axios.post(`${API_BASE_URL}${url}`, body);
+      setModalType(null);
+      await fetchData();
+      onDone(res.data);
+    } catch (err: any) {
+      Swal.fire('Error', err.response?.data?.message || 'Operation failed', 'error');
+    }
+  };
+
+  const handleTransfer = (fromId: number, toId: number) =>
+    runOperation('/tables/transfer', { from_table_id: fromId, to_table_id: toId }, () => {
+      const target = tables.find(t => t.id === toId);
+      if (target) {
+        // Follow the guests to their new table
+        setActiveFloorId(target.floor_id);
+        setSelectedTable({ ...target, status: selectedTable?.status ?? target.status });
+      }
+      Swal.fire({ icon: 'success', title: 'Table Transferred!', timer: 1500, showConfirmButton: false });
+    });
+
+  const handleMerge = (primaryId: number, secondaryId: number) =>
+    runOperation('/tables/merge', { primary_table_id: primaryId, secondary_table_id: secondaryId }, () => {
+      Swal.fire({ icon: 'success', title: 'Tables Merged!', timer: 1500, showConfirmButton: false });
+    });
+
+  const handleSplit = (orderId: number, parts: number) =>
+    runOperation(`/orders/${orderId}/split`, { parts }, ({ data }) => {
+      Swal.fire('Bill Split!', `${data.parts} persons, Rs. ${Number(data.per_person).toFixed(2)} each`, 'success');
+    });
+
   // --- RENDERING ---
   const filteredTables = useMemo(() => 
     tables.filter(t => t.floor_id === activeFloorId), 
@@ -148,6 +182,10 @@ export default function FloorPlanPage({ onStartOrder, canManageLayout, canCreate
             return Swal.fire('Access Denied', 'You cannot perform table operations', 'warning');
           }
 
+          if (selectedTable?.merge_id && ['transfer', 'merge'].includes(type)) {
+            return Swal.fire('Table is merged', 'Unmerge this table first.', 'info');
+          }
+
           if (type === 'unmerge') {
             if (selectedTable) {
                 // handleUnmerge logical block...
@@ -183,9 +221,9 @@ export default function FloorPlanPage({ onStartOrder, canManageLayout, canCreate
       {/* Table Operation Modals (Need Create Order Permission) */}
       {canCreateOrder && (
         <>
-          <TransferModal isOpen={modalType === 'transfer'} onClose={() => setModalType(null)} selectedTable={selectedTable} availableTables={tables.filter(t => t.status === 'available')} onTransfer={(_f: any, _t: any) => {/* logic */}} />
-          <MergeModal isOpen={modalType === 'merge'} onClose={() => setModalType(null)} selectedTable={selectedTable} tables={tables} onMerge={(_p: any, _s: any) => {/* logic */}} />
-          <SplitModal isOpen={modalType === 'split'} onClose={() => setModalType(null)} table={selectedTable} onSplit={(_id: any, _p: any) => {/* logic */}} />
+          <TransferModal isOpen={modalType === 'transfer'} onClose={() => setModalType(null)} selectedTable={selectedTable} availableTables={tables.filter(t => t.status === 'available')} onTransfer={handleTransfer} />
+          <MergeModal isOpen={modalType === 'merge'} onClose={() => setModalType(null)} selectedTable={selectedTable} tables={tables} onMerge={handleMerge} />
+          <SplitModal isOpen={modalType === 'split'} onClose={() => setModalType(null)} table={selectedTable} onSplit={handleSplit} />
         </>
       )}
     </div>
