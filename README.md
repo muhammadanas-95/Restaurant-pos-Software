@@ -4,15 +4,17 @@ A restaurant point-of-sale system for taking orders, coordinating kitchen servic
 
 **React 19 · TypeScript · Vite · Tailwind CSS · Laravel 12 · Sanctum · MySQL**
 
+[Live demo](https://restaurant-pos-software-steel.vercel.app/) with sample data that stays in your browser tab. Sign in with `demo@velodine.com` / `demo123`.
+
 ## From counter to kitchen
 
 | Area | Workflow |
 | --- | --- |
 | [POS terminal](frontend/src/pages/POSTerminal/POSTerminal.tsx) | Build dine-in and takeaway orders, select a payment method and print receipts. |
-| [Floor plan](frontend/src/pages/FloorPlan/FloorPlan.tsx) | Manage floors and tables, transfer an order, merge tables or split a bill. |
+| [Floor plan](frontend/src/pages/FloorPlan/FloorPlan.tsx) | Manage floors and tables, transfer an order, merge tables, split a bill and see how long each table's order has been open. Works on phones, tablets and desktops. |
 | [Kitchen display](frontend/src/pages/KitchenDisplay/KitchenDisplay.tsx) | Review incoming tickets, update preparation status and revisit completed orders. |
 | [Menu](frontend/src/pages/MenuManagement/MenuManagement.tsx) | Organize products into categories and manage menu items. |
-| [Inventory](frontend/src/pages/Inventory/Inventory.tsx) | Track stock movements, review supplier history and issue ingredients to the kitchen. |
+| [Inventory](frontend/src/pages/Inventory/Inventory.tsx) | Track stock movements and low-stock alerts, review supplier history and issue ingredients to the kitchen. |
 | [Staff access](frontend/src/pages/RolePermissions/RolePermissionMatrix.tsx) | Manage users, roles and individual permissions for operational screens. |
 | [Reports](frontend/src/pages/Reports/Reports.tsx) | Filter paid orders by date to review sales for a service period. |
 
@@ -23,7 +25,7 @@ A restaurant point-of-sale system for taking orders, coordinating kitchen servic
 
 ## Local development
 
-Use MySQL 8, PHP 8.2 or later with the `pdo_mysql` extension, Composer, Node.js 22.12 or later and npm. Start each terminal in the repository root.
+Use MySQL 8 or MariaDB 10.11 (the versions the migrations were tested on), PHP 8.2 or later with the `pdo_mysql` extension, Composer, Node.js 22.12 or later and npm. Start each terminal in the repository root.
 
 ### 1. Create a local MySQL database
 
@@ -68,19 +70,15 @@ php artisan db:show
 
 ### 3. Prepare the schema and start the API
 
-> **Migration notes**
->
-> The supplied migrations do not reproduce the complete working schema. The stock and user permission migrations create only IDs and timestamps, the staff table migration is missing, and the product seeder still uses the earlier category field.
->
-> MySQL may also reject the change to `orders.merged_into_table_id` because the [earlier migration](backend/database/migrations/2026_03_16_000001_add_order_tracking_fields.php) defines a foreign key and the [later migration](backend/database/migrations/2026_03_19_183049_change_merged_into_table_id_to_string.php) changes its type to a string. Reconcile the migrations with the intended schema before using a fresh database for the full application.
-
-Run the following commands from `backend/` on the development database. If a migration fails, stop and review the error before starting the API.
+Run the following commands from `backend/`. The migrations create the complete schema, and the seeders add permissions, an admin account, and sample products, tables and staff.
 
 ```bash
-php artisan migrate
+php artisan migrate --seed
 php artisan storage:link
 php artisan serve --host=127.0.0.1 --port=8000
 ```
+
+Sign in locally with `admin@restopos.com` / `admin123`. This account is for development only, so change the password or remove the account before any real use.
 
 The [API health endpoint](http://127.0.0.1:8000/up) checks that Laravel starts. Access to individual modules depends on the authenticated user's permissions.
 
@@ -93,6 +91,23 @@ npm run dev
 ```
 
 Open [localhost:3000](http://localhost:3000). The client expects the API on port 8000. Run `npm run lint` for TypeScript checks or `npm run build` to generate the frontend bundle.
+
+## Updating an existing installation
+
+Back up the database first, then pull the new code and run the pending migrations. Existing rows are kept; the migrations only add tables and columns that are missing. Do not run the seeders on a database that holds real data.
+
+```bash
+mysqldump -u your_mysql_user -p restopos_db > restopos_backup.sql
+git pull
+cd backend
+composer install
+php artisan migrate
+php artisan config:clear
+cd ../frontend
+npm ci
+```
+
+Restart the API and the frontend, then have each user sign out and sign in again.
 
 ## Data and configuration
 
