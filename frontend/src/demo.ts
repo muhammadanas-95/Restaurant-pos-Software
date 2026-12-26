@@ -547,9 +547,16 @@ if (import.meta.env.VITE_DEMO === 'true') {
   };
 
   // Uploaded pictures are kept as data URLs and menu photos as https URLs, while the app prefixes every image with /storage/.
+  // React sets src both as an attribute and as a property, so both are handled.
+  const cleanSrc = (value: string) => String(value).replace(/^\/storage\/(data:|https:)/, '$1');
   const setAttribute = HTMLImageElement.prototype.setAttribute;
   HTMLImageElement.prototype.setAttribute = function (name: string, value: string) {
-    setAttribute.call(this, name, name === 'src' ? String(value).replace(/^\/storage\/(data:|https:)/, '$1') : value);
+    setAttribute.call(this, name, name === 'src' ? cleanSrc(value) : value);
   };
+  const srcProperty = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!;
+  Object.defineProperty(HTMLImageElement.prototype, 'src', {
+    ...srcProperty,
+    set(value: string) { srcProperty.set!.call(this, cleanSrc(value)); },
+  });
   showNotice();
 }
