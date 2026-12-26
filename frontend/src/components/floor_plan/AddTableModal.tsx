@@ -27,10 +27,10 @@ export default function AddTableModal({ isOpen, onClose, onAdd, floors = [], act
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm">
-      <div className="bg-white w-[450px] rounded-[3rem] p-10 shadow-2xl animate-in zoom-in-95">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+      <div className="bg-white w-full max-w-[450px] rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-10 max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-2xl animate-in zoom-in-95">
         <div className="flex justify-between items-center mb-8">
-          <h2 className="text-3xl font-black text-slate-800 italic">Add New Table</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-800 italic">Add New Table</h2>
           <button onClick={onClose} className="p-2 hover:bg-slate-50 rounded-full"><X /></button>
         </div>
 

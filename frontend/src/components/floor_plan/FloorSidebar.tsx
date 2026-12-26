@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { 
   MoveHorizontal, 
   GitMerge, 
@@ -23,7 +23,15 @@ interface FloorSidebarProps {
 }
 
 export default function FloorSidebar({ selectedTable, onAction, onEdit, fetchData, onStartOrder }: FloorSidebarProps) {
-  
+  const panelRef = useRef<HTMLElement>(null);
+
+  // On phones and tablets the panel sits below the tables, so bring it into view on selection.
+  useEffect(() => {
+    if (selectedTable && window.matchMedia('(max-width: 1023px)').matches) {
+      panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [selectedTable?.id]);
+
   const handleDelete = async () => {
     if (!selectedTable) return;
     
@@ -49,7 +57,7 @@ export default function FloorSidebar({ selectedTable, onAction, onEdit, fetchDat
 
   if (!selectedTable) {
     return (
-      <aside className="w-full lg:w-96 bg-white border-l border-slate-200 p-8 flex flex-col items-center justify-center text-center">
+      <aside className="w-full lg:w-72 xl:w-96 shrink-0 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 p-6 lg:p-8 flex flex-col items-center justify-center text-center">
         <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-4">
           <Receipt className="text-slate-300" size={32} />
         </div>
@@ -61,10 +69,10 @@ export default function FloorSidebar({ selectedTable, onAction, onEdit, fetchDat
   const isOccupied = selectedTable.status === 'occupied';
 
   return (
-    <aside className="w-full lg:w-96 bg-white border-l border-slate-200 p-8 flex flex-col shadow-2xl z-10">
-      <div className="flex justify-between items-start mb-8">
+    <aside ref={panelRef} className="w-full lg:w-72 xl:w-96 shrink-0 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 p-5 sm:p-6 xl:p-8 flex flex-col shadow-2xl z-10 lg:overflow-y-auto custom-scrollbar">
+      <div className="flex justify-between items-start gap-3 mb-5 xl:mb-8">
         <div>
-          <h2 className="text-4xl font-black text-slate-900 italic tracking-tighter">
+          <h2 className="text-3xl xl:text-4xl font-black text-slate-900 italic tracking-tighter">
             Table {selectedTable.table_number}
           </h2>
           <span className={`inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase mt-2 ${
@@ -87,13 +95,13 @@ export default function FloorSidebar({ selectedTable, onAction, onEdit, fetchDat
         </div>
       </div>
 
-      <div className="space-y-4 flex-1">
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-4">Operations</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 content-start gap-3 flex-1">
+        <p className="col-span-full text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Operations</p>
         
         {/* Transfer Button */}
         <button 
           onClick={() => onAction('transfer')}
-          className="w-full flex items-center gap-4 p-5 rounded-[2rem] bg-slate-50 hover:bg-blue-600 hover:text-white transition-all group"
+          className="w-full flex items-center gap-4 p-3 xl:p-4 rounded-3xl bg-slate-50 hover:bg-blue-600 hover:text-white transition-all group"
         >
           <div className="p-3 bg-white rounded-xl shadow-sm group-hover:bg-blue-500">
             <MoveHorizontal size={20} />
@@ -104,7 +112,7 @@ export default function FloorSidebar({ selectedTable, onAction, onEdit, fetchDat
         {/* Merge Button */}
         <button 
           onClick={() => onAction('merge')}
-          className="w-full flex items-center gap-4 p-5 rounded-[2rem] bg-slate-50 hover:bg-indigo-600 hover:text-white transition-all group"
+          className="w-full flex items-center gap-4 p-3 xl:p-4 rounded-3xl bg-slate-50 hover:bg-indigo-600 hover:text-white transition-all group"
         >
           <div className="p-3 bg-white rounded-xl shadow-sm group-hover:bg-indigo-500">
             <GitMerge size={20} />
@@ -116,7 +124,7 @@ export default function FloorSidebar({ selectedTable, onAction, onEdit, fetchDat
         {selectedTable?.merge_id && (
           <button 
             onClick={() => onAction('unmerge')}
-            className="w-full flex items-center gap-4 p-5 rounded-[2rem] bg-slate-50 hover:bg-amber-500 hover:text-white transition-all group"
+            className="w-full flex items-center gap-4 p-3 xl:p-4 rounded-3xl bg-slate-50 hover:bg-amber-500 hover:text-white transition-all group"
           >
             <div className="p-3 bg-white rounded-xl shadow-sm group-hover:bg-amber-500">
               <RefreshCw size={20} />
@@ -129,7 +137,7 @@ export default function FloorSidebar({ selectedTable, onAction, onEdit, fetchDat
         {isOccupied && (
           <button 
             onClick={() => onAction('split')}
-            className="w-full flex items-center gap-4 p-5 rounded-[2rem] bg-rose-50 hover:bg-rose-600 hover:text-white transition-all group"
+            className="w-full flex items-center gap-4 p-3 xl:p-4 rounded-3xl bg-rose-50 hover:bg-rose-600 hover:text-white transition-all group"
           >
             <div className="p-3 bg-white rounded-xl shadow-sm group-hover:bg-rose-500">
               <Divide size={20} className="text-rose-500 group-hover:text-white" />
@@ -140,9 +148,9 @@ export default function FloorSidebar({ selectedTable, onAction, onEdit, fetchDat
       </div>
 
       {/* Footer Action: POS Integration */}
-      <div className="mt-8 pt-8 border-t border-slate-100">
+      <div className="mt-5 pt-5 border-t border-slate-100">
         <button 
-          className="w-full py-6 bg-slate-900 text-white rounded-[2rem] font-black uppercase text-xs tracking-[0.2em] flex items-center justify-center gap-3 hover:bg-blue-600 transition-all shadow-xl"
+          className="w-full py-4 xl:py-5 bg-slate-900 text-white rounded-3xl font-black uppercase text-xs tracking-[0.2em] flex items-center justify-center gap-3 hover:bg-blue-600 transition-all shadow-xl"
           onClick={() => {
             const tableToUse = selectedTable.merge_id || selectedTable.id;
             if (onStartOrder) {

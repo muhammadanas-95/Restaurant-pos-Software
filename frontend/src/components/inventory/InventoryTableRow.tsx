@@ -15,7 +15,7 @@ export const InventoryTableRow = ({ item, onAction, onEdit, onDelete }: Props) =
       {/* Item Details */}
       <td className="px-8 py-5">
         <div className="flex items-center gap-4">
-          <div className="size-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-indigo-100 group-hover:text-indigo-600 transition-all">
+          <div className="size-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-primary group-hover:text-primary transition-all">
             <Package size={20} />
           </div>
           <div>
@@ -37,11 +37,11 @@ export const InventoryTableRow = ({ item, onAction, onEdit, onDelete }: Props) =
       </td>
 
       {/* Current Balance (Highlighted) */}
-      <td className="px-6 py-5 text-center bg-indigo-50/20">
-        <div className="font-black text-indigo-600 text-lg leading-none">
+      <td className="px-6 py-5 text-center bg-primary/10">
+        <div className="font-black text-slate-900 text-lg leading-none">
           {item.current_balance}
         </div>
-        <div className="text-[9px] font-black text-indigo-400 uppercase mt-1">
+        <div className="text-[9px] font-black text-primary uppercase mt-1">
           {item.unit}
         </div>
       </td>
@@ -62,14 +62,14 @@ export const InventoryTableRow = ({ item, onAction, onEdit, onDelete }: Props) =
         <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
           <button 
             onClick={onAction}
-            className="p-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 shadow-lg shadow-indigo-100 transition-all"
+            className="p-2.5 bg-slate-900 text-white rounded-xl hover:bg-slate-800 shadow-md transition-all"
             title="Issue to Kitchen"
           >
             <ChefHat size={16} />
           </button>
           <button 
             onClick={() => onEdit(item)}
-            className="p-2.5 bg-white border border-slate-100 text-slate-400 rounded-xl hover:text-indigo-600 hover:border-indigo-100 transition-all shadow-sm"
+            className="p-2.5 bg-white border border-slate-100 text-slate-400 rounded-xl hover:text-primary hover:border-primary transition-all shadow-sm"
           >
             <Edit3 size={16} />
           </button>

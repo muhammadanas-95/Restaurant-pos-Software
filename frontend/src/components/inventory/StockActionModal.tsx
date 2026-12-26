@@ -62,9 +62,9 @@ export const StockActionModal = ({ isOpen, item, mode, onClose, onSuccess }: Pro
     },
     issue: {
       title: 'Issue to Kitchen',
-      color: 'text-indigo-600',
-      bgColor: 'bg-indigo-50',
-      btnColor: 'bg-indigo-600',
+      color: 'text-slate-900',
+      bgColor: 'bg-primary/10',
+      btnColor: 'bg-slate-900',
       icon: <ChefHat size={24} />,
       label: 'Transfer Quantity'
     }

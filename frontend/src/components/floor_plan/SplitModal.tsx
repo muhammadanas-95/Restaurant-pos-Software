@@ -11,7 +11,7 @@ export default function SplitBillModal({ isOpen, onClose, table, onSplit }: any)
 
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/50 backdrop-blur-md p-4">
-      <div className="bg-white w-full max-w-md rounded-[3rem] shadow-2xl p-10 animate-in zoom-in-95 duration-300">
+      <div className="bg-white w-full max-w-md rounded-[2rem] sm:rounded-[3rem] shadow-2xl p-6 sm:p-10 max-h-[calc(100dvh-2rem)] overflow-y-auto animate-in zoom-in-95 duration-300">
         
         <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-3">

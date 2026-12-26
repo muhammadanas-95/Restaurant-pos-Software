@@ -13,28 +13,28 @@ interface FooterProps {
 
 export const KitchenFooter: React.FC<FooterProps> = ({ orderCount, criticalCount, counts }) => {
   return (
-    <footer className="bg-[#0a0f18]/90 border-t border-white/5 p-4 px-8 backdrop-blur-xl flex justify-between items-center shrink-0">
+    <footer className="bg-white border-t border-slate-200 px-4 lg:px-8 py-3 flex flex-wrap gap-x-8 gap-y-2 justify-between items-center shrink-0">
       
       {/* Real-time Counts per Category */}
-      <div className="flex gap-6">
+      <div className="flex flex-wrap gap-x-6 gap-y-1">
         <div className="flex items-center gap-2 group">
-          <div className="size-2 rounded-full bg-blue-500 group-hover:animate-ping" />
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-            Dine-in: <span className="text-white ml-1 font-black">{counts.dineIn}</span>
+          <div className="size-3 rounded-full bg-slate-900" />
+          <p className="text-sm font-semibold text-slate-700">
+            Dine-in: <span className="text-slate-900 ml-1 text-lg font-black">{counts.dineIn}</span>
           </p>
         </div>
         
         <div className="flex items-center gap-2 group">
-          <div className="size-2 rounded-full bg-purple-500 group-hover:animate-ping" />
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-            Delivery: <span className="text-white ml-1 font-black">{counts.delivery}</span>
+          <div className="size-3 rounded-full bg-emerald-600" />
+          <p className="text-sm font-semibold text-slate-700">
+            Delivery: <span className="text-slate-900 ml-1 text-lg font-black">{counts.delivery}</span>
           </p>
         </div>
 
         <div className="flex items-center gap-2 group">
-          <div className="size-2 rounded-full bg-orange-500 group-hover:animate-ping" />
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-            Takeaway: <span className="text-white ml-1 font-black">{counts.takeaway}</span>
+          <div className="size-3 rounded-full bg-primary" />
+          <p className="text-sm font-semibold text-slate-700">
+            Takeaway: <span className="text-slate-900 ml-1 text-lg font-black">{counts.takeaway}</span>
           </p>
         </div>
       </div>
@@ -42,22 +42,22 @@ export const KitchenFooter: React.FC<FooterProps> = ({ orderCount, criticalCount
       {/* Summary Section */}
       <div className="flex items-center gap-8">
         <div className="flex items-center gap-3">
-          <div className="text-right">
-            <p className="text-[10px] font-black text-slate-500 uppercase tracking-tighter leading-none mb-1">Total Active</p>
-            <p className="text-2xl font-black text-white leading-none">{orderCount}</p>
+          <div className="flex items-center gap-2">
+            <p className="text-sm font-semibold text-slate-700 leading-none">Total Active</p>
+            <p className="text-3xl font-black text-slate-900 leading-none">{orderCount}</p>
           </div>
-          <div className="size-10 rounded-2xl bg-white/5 flex items-center justify-center border border-white/5">
+          <div className="hidden sm:flex size-10 rounded-xl bg-slate-900 items-center justify-center">
              <Hash size={20} className="text-primary" />
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="text-right">
-            <p className="text-[10px] font-black text-red-500/50 uppercase tracking-tighter leading-none mb-1">Critical (15m+)</p>
-            <p className="text-2xl font-black text-red-500 leading-none">{criticalCount}</p>
+          <div className="flex items-center gap-2">
+            <p className="text-sm font-semibold text-red-600 leading-none">Critical (15m+)</p>
+            <p className="text-3xl font-black text-red-600 leading-none">{criticalCount}</p>
           </div>
-          <div className="size-10 rounded-2xl bg-red-500/10 flex items-center justify-center border border-red-500/20">
-             <Clock size={20} className="text-red-500 animate-pulse" />
+          <div className="hidden sm:flex size-10 rounded-xl bg-red-50 items-center justify-center">
+             <Clock size={20} className="text-red-600" />
           </div>
         </div>
       </div>

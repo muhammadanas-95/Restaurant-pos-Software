@@ -15,7 +15,7 @@ export default function MergeModal({ isOpen, onClose, selectedTable, tables, onM
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-      <div className="bg-white w-full max-w-md rounded-[2.5rem] p-8 shadow-2xl border-t-8 border-purple-500">
+      <div className="bg-white w-full max-w-md rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-2xl border-t-8 border-purple-500">
         <div className="flex justify-between items-center mb-6">
           <h3 className="text-2xl font-black text-slate-800 italic">Merge Table {selectedTable.table_number}</h3>
           <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-full"><X size={20} /></button>

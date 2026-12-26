@@ -18,7 +18,7 @@ export default function EditTableModal({ isOpen, onClose, table, onUpdate }: any
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/40 backdrop-blur-md p-4">
-      <div className="bg-white w-full max-w-md rounded-[3rem] shadow-2xl p-10 overflow-hidden">
+      <div className="bg-white w-full max-w-md rounded-[2rem] sm:rounded-[3rem] shadow-2xl p-6 sm:p-10 max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <div className="flex justify-between items-center mb-8">
           <h3 className="text-2xl font-black text-slate-800 italic">Modify Table</h3>
           <button onClick={onClose} className="p-2 hover:rotate-90 transition-all"><X /></button>

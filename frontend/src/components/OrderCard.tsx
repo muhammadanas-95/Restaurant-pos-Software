@@ -1,79 +1,67 @@
 import React from 'react';
-import { Clock, AlertTriangle, BookOpen, Utensils, Zap } from 'lucide-react'
-export interface OrderCardProps {  // <--- Yahan 'export' add karein
+import { Clock } from 'lucide-react';
+
+export interface OrderCardProps {
   order: any;
   onComplete: (id: string) => void;
 }
+
+// Sized for a wall screen: big order number, big quantities, dark text on white.
 export const OrderCard: React.FC<OrderCardProps> = ({ order, onComplete }) => {
-  const isCritical = order.is_critical || false; 
-  
+  const isCritical = order.is_critical || false;
+
   return (
-    /* w-full on mobile, fixed 380px on lg */
-    <div className={`flex flex-col w-full lg:w-[380px] h-auto lg:h-[550px] bg-[#111827]/90 backdrop-blur-xl rounded-2xl lg:rounded-[2.5rem] border-2 
-      ${isCritical ? 'border-red-500/50 shadow-[0_0_20px_rgba(239,68,68,0.15)]' : 'border-white/10 shadow-2xl'} 
-      overflow-hidden shrink-0 transition-all duration-300 hover:border-primary/40 group`}>
-      
-      {/* Header */}
-      <div className="p-5 lg:p-7 pb-3 lg:pb-4 flex justify-between items-start">
-        <div className="min-w-0">
-          <div className="flex gap-2">
-            <span className={`inline-block px-2.5 py-1 rounded-lg text-[9px] font-black tracking-widest mb-2
-              ${order.typeLabel?.toLowerCase() === 'dine-in' || order.typeLabel?.toLowerCase() === 'dine_in'
-                ? 'bg-blue-500/10 text-blue-400'
-                : order.typeLabel?.toLowerCase() === 'delivery'
-                  ? 'bg-purple-500/10 text-purple-400'
-                  : 'bg-orange-500/10 text-orange-400'}`}>
-              {order.typeLabel?.replace('_', ' ').replace('-', ' ').toUpperCase()}
-            </span>
-            {order.cardNumber && (
-              <span className="inline-block px-2.5 py-1 rounded-lg text-[9px] font-black tracking-widest mb-2 bg-emerald-500/10 text-emerald-400">
-                CARD #{order.cardNumber}
-              </span>
-            )}
-          </div>
-          <h3 className="text-2xl lg:text-4xl font-black text-white tracking-tighter truncate">#{order.id}</h3>
-        </div>
-        
-        <div className={`flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/5 
-          ${isCritical ? 'text-red-400' : 'text-primary'}`}>
-          <Clock size={16} className={isCritical ? 'animate-pulse' : ''} />
-          <span className="text-sm lg:text-lg font-black font-mono tracking-tighter">{order.time}</span>
+    <div className={`flex flex-col w-full min-h-[380px] bg-white rounded-2xl border-2 shadow-md overflow-hidden
+      ${isCritical ? 'border-red-600' : 'border-slate-200'}`}>
+
+      {/* Header: navy normally, red once the order is late */}
+      <div className={`px-5 py-4 flex justify-between items-center gap-3 text-white ${isCritical ? 'bg-red-600' : 'bg-slate-900'}`}>
+        <h3 className="text-4xl lg:text-5xl font-black text-white tracking-tight leading-none truncate">#{order.id}</h3>
+        <div className="flex items-center gap-2 shrink-0">
+          <Clock size={22} />
+          <span className="text-xl lg:text-2xl font-bold tabular-nums">{order.time}</span>
         </div>
       </div>
 
-      {/* Items Section */}
-      <div className="flex-1 px-5 lg:px-7 py-2 overflow-y-auto max-h-[350px] lg:max-h-none custom-scrollbar">
-        <div className="space-y-2 lg:space-y-3">
-          {order.items.map((item: any, i: number) => (
-            <div key={i} className="flex items-center gap-3 lg:gap-4 p-2.5 lg:p-3 rounded-2xl hover:bg-white/5 transition-colors group/item border border-transparent hover:border-white/5">
-              <div className={`size-8 lg:size-11 rounded-xl shrink-0 flex items-center justify-center font-black text-sm lg:text-xl
-                ${item.isMain ? 'bg-primary text-slate-950' : 'bg-slate-800 text-slate-400'}`}>
-                {item.qty}
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-bold text-slate-200 text-sm lg:text-lg leading-none truncate group-hover/item:text-primary transition-colors">
-                  {item.name}
-                </p>
-                {item.notes && <p className="text-[10px] lg:text-xs text-orange-400/80 italic mt-1">{item.notes}</p>}
-              </div>
+      {/* Order type */}
+      <div className="px-5 py-2.5 flex flex-wrap items-center gap-2 bg-slate-50 border-b border-slate-200">
+        <span className="px-3 py-1 rounded-lg text-base font-bold uppercase bg-primary text-slate-900">
+          {order.typeLabel?.replace(/[_-]/g, ' ')}
+        </span>
+        {order.cardNumber && (
+          <span className="px-3 py-1 rounded-lg text-base font-bold bg-white border border-slate-300 text-slate-900">
+            Card #{order.cardNumber}
+          </span>
+        )}
+        {isCritical && <span className="ml-auto text-base font-bold text-red-600">Late</span>}
+      </div>
+
+      {/* Items */}
+      <div className="flex-1 px-5 divide-y divide-slate-200">
+        {order.items.map((item: any, i: number) => (
+          <div key={i} className="flex items-center gap-4 py-3">
+            <div className="size-12 rounded-xl shrink-0 flex items-center justify-center font-black text-2xl bg-slate-900 text-primary">
+              {item.qty}
             </div>
-          ))}
-        </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-bold text-slate-900 text-xl lg:text-2xl leading-tight break-words">{item.name}</p>
+              {item.notes && <p className="text-base font-semibold text-red-600 mt-1">{item.notes}</p>}
+            </div>
+          </div>
+        ))}
 
         {order.specialInstructions && (
-          <div className="mt-4 p-3 lg:p-4 bg-red-500/5 rounded-2xl border border-red-500/10">
-            <p className="text-[9px] font-black text-red-400 uppercase tracking-widest mb-1">Kitchen Note</p>
-            <p className="text-xs lg:text-sm text-slate-400 leading-tight">{order.specialInstructions}</p>
+          <div className="my-3 p-3 bg-red-50 rounded-xl border border-red-500/20">
+            <p className="text-sm font-bold text-red-600">Kitchen note</p>
+            <p className="text-lg text-slate-900 leading-tight">{order.specialInstructions}</p>
           </div>
         )}
       </div>
 
-      {/* Action Footer */}
-      <div className="p-5 lg:p-7 mt-auto">
-        <button 
+      <div className="p-5 pt-3">
+        <button
           onClick={() => onComplete(order.id)}
-          className={`w-full py-4 lg:py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-[10px] lg:text-xs transition-all active:scale-95 shadow-xl
-            ${isCritical ? 'bg-red-500 text-white shadow-red-500/20' : 'bg-primary text-slate-950 shadow-primary/20 hover:bg-emerald-400'}`}
+          className="w-full py-4 rounded-xl font-bold text-lg uppercase tracking-wide bg-emerald-600 hover:bg-slate-900 text-white transition-all active:scale-95"
         >
           Mark as Ready
         </button>

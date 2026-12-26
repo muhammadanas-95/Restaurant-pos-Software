@@ -11,20 +11,20 @@ export const OrderPreviewModal: React.FC<ModalProps> = ({ order, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-[#111827] border border-white/10 w-full max-w-md rounded-[2.5rem] overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+      <div className="bg-white w-full max-w-md rounded-[2.5rem] overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="p-6 border-b border-white/5 flex justify-between items-center bg-white/5">
+        <div className="p-6 flex justify-between items-center bg-slate-900">
           <div>
             <div className="flex items-center gap-2 text-primary mb-1">
               <Hash size={16} className="font-bold" />
               <span className="text-xl font-black uppercase tracking-tighter">Order {order.id}</span>
             </div>
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+            <p className="text-sm font-medium text-white/80">
               Completed at {new Date(order.kitchen_ready_at || order.updated_at).toLocaleTimeString()}
             </p>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-full text-slate-400 transition-colors">
+          <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-full text-white transition-colors">
             <X size={24} />
           </button>
         </div>
@@ -32,17 +32,17 @@ export const OrderPreviewModal: React.FC<ModalProps> = ({ order, onClose }) => {
         {/* Content */}
         <div className="p-6 max-h-[60vh] overflow-y-auto custom-scrollbar">
           <div className="space-y-4">
-            <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-4">Items Summary</h3>
+            <h3 className="text-sm font-bold text-slate-700 mb-4">Items Summary</h3>
             {order.items?.map((item: any, idx: number) => (
-              <div key={idx} className="flex items-start justify-between bg-white/5 p-4 rounded-2xl border border-white/5">
+              <div key={idx} className="flex items-start justify-between bg-slate-50 p-4 rounded-2xl border border-slate-200">
                 <div className="flex gap-4">
-                  <span className="size-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center font-black text-sm">
+                  <span className="size-8 rounded-lg bg-primary text-slate-900 flex items-center justify-center font-black text-sm">
                     {item.quantity || item.qty}x
                   </span>
                   <div>
-                    <p className="font-bold text-slate-200">{item.product?.name || item.name}</p>
+                    <p className="font-bold text-lg text-slate-900">{item.product?.name || item.name}</p>
                     {item.notes && (
-                      <p className="text-xs text-orange-400 mt-1 italic">Note: {item.notes}</p>
+                      <p className="text-sm text-red-600 mt-1 italic">Note: {item.notes}</p>
                     )}
                   </div>
                 </div>
@@ -51,18 +51,18 @@ export const OrderPreviewModal: React.FC<ModalProps> = ({ order, onClose }) => {
           </div>
 
           {order.notes && (
-            <div className="mt-6 p-4 rounded-2xl bg-orange-500/5 border border-orange-500/10">
-              <p className="text-[10px] font-black text-orange-500 uppercase tracking-widest mb-1">Special Instructions</p>
-              <p className="text-sm text-slate-300 italic">{order.notes}</p>
+            <div className="mt-6 p-4 rounded-2xl bg-red-50 border border-red-500/20">
+              <p className="text-sm font-bold text-red-600 mb-1">Special Instructions</p>
+              <p className="text-base text-slate-900">{order.notes}</p>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="p-6 bg-white/5 border-t border-white/5">
+        <div className="p-6 border-t border-slate-200">
           <button 
             onClick={onClose}
-            className="w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-black uppercase tracking-widest text-xs transition-all"
+            className="w-full py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black uppercase tracking-widest text-xs transition-all"
           >
             Close Preview
           </button>

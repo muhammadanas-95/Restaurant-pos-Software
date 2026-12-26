@@ -84,8 +84,8 @@ export default function KitchenDisplay({ userPermissions }: KitchenDisplayProps)
           title: 'Order Ready!', 
           showConfirmButton: false, 
           timer: 1000,
-          background: '#111827',
-          color: '#fff'
+          background: '#FFFFFF',
+          color: '#1A1F2E'
         });
       }
     } catch (error) {
@@ -103,7 +103,7 @@ export default function KitchenDisplay({ userPermissions }: KitchenDisplayProps)
   };
 
   return (
-    <div className="flex flex-col h-screen lg:h-[calc(100dvh-64px)] bg-[#0a0f18] text-slate-100 overflow-hidden">
+    <div className="-m-4 lg:-m-8 flex flex-col h-[calc(100dvh-64px)] bg-slate-50 text-slate-700 overflow-hidden">
       
       <KitchenHeader 
         activeFilter={activeFilter} 
@@ -120,15 +120,15 @@ export default function KitchenDisplay({ userPermissions }: KitchenDisplayProps)
               <Loader2 className="animate-spin text-primary" size={40} />
             </div>
           ) : orders.length > 0 ? (
-            <div className="flex flex-col lg:flex-row h-full p-4 lg:p-8 gap-6 min-w-0 lg:min-w-max">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] items-start p-4 lg:p-6 gap-5">
               {orders.map((order) => (
                 <OrderCard key={order.id} order={order} onComplete={() => handleComplete(order.id)} />
               ))}
             </div>
           ) : (
-            <div className="h-full flex flex-col items-center justify-center opacity-20 text-center">
+            <div className="h-full flex flex-col items-center justify-center text-slate-500 text-center">
               <Filter size={40} className="mb-2" />
-              <p className="font-bold tracking-widest uppercase text-xs">No Active {activeFilter !== 'All' ? activeFilter : ''} Orders</p>
+              <p className="font-bold tracking-widest uppercase text-lg">No Active {activeFilter !== 'All' ? activeFilter : ''} Orders</p>
             </div>
           )
         ) : currentView === 'history' ? (

@@ -110,8 +110,8 @@ export default function FloorPlanPage({ onStartOrder, canManageLayout, canCreate
   );
 
   return (
-    <div className="-m-4 lg:-m-8 flex flex-col lg:flex-row h-screen lg:h-[calc(100dvh-64px)] bg-slate-100 overflow-hidden font-sans">
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col min-w-0 bg-slate-50/50 overflow-hidden">
+    <div className="-m-4 lg:-m-8 flex flex-col lg:flex-row min-h-[calc(100dvh-64px)] lg:h-[calc(100dvh-64px)] bg-slate-100 lg:overflow-hidden font-sans">
+      <main className="flex-1 p-4 sm:p-6 xl:p-8 flex flex-col min-w-0 bg-slate-50/50 lg:overflow-y-auto custom-scrollbar">
         
         {/* --- ADD TABLE PERMISSION APPLIED HERE --- */}
         <FloorHeader 
@@ -126,7 +126,7 @@ export default function FloorPlanPage({ onStartOrder, canManageLayout, canCreate
           selectedId={selectedTable?.id}
         />
 
-        <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar">
+        <div className="flex-1">
           <TableGrid 
             loading={loading} 
             tables={filteredTables} 
@@ -135,7 +135,7 @@ export default function FloorPlanPage({ onStartOrder, canManageLayout, canCreate
           />
         </div>
         
-        <div className="mt-6">
+        <div>
           <FloorSwitcher floors={floors} activeId={activeFloorId} onSelect={setActiveFloorId} />
         </div>
       </main>

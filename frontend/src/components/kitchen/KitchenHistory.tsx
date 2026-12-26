@@ -34,8 +34,9 @@ export const KitchenHistory = () => {
     icon: 'warning',
     showCancelButton: true,
     confirmButtonText: 'Yes, Re-open!',
-    background: '#111827',
-    color: '#fff'
+    confirmButtonColor: '#1A1F2E',
+    background: '#FFFFFF',
+    color: '#1A1F2E'
   });
 
   if (result.isConfirmed) {
@@ -69,54 +70,54 @@ export const KitchenHistory = () => {
       )}
 
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-black uppercase tracking-tighter text-white">Order Logs</h2>
+        <h2 className="text-xl font-black uppercase tracking-tight text-slate-900">Order Logs</h2>
         
         {/* Pagination Logic (Same as before) */}
         <div className="flex gap-2">
           <button 
             disabled={currentPage === 1}
             onClick={() => setCurrentPage(prev => prev - 1)}
-            className="p-2 rounded-lg bg-white/5 hover:bg-primary hover:text-black disabled:opacity-20 transition-all text-slate-400"
+            className="p-2 rounded-lg bg-slate-900 text-white hover:bg-primary hover:text-slate-900 disabled:opacity-30 transition-all"
           >
             <ChevronLeft size={18} />
           </button>
-          <span className="flex items-center px-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+          <span className="flex items-center px-4 text-sm font-semibold text-slate-700">
             Page {currentPage} of {lastPage}
           </span>
           <button 
             disabled={currentPage === lastPage}
             onClick={() => setCurrentPage(prev => prev + 1)}
-            className="p-2 rounded-lg bg-white/5 hover:bg-primary hover:text-black disabled:opacity-20 transition-all text-slate-400"
+            className="p-2 rounded-lg bg-slate-900 text-white hover:bg-primary hover:text-slate-900 disabled:opacity-30 transition-all"
           >
             <ChevronRight size={18} />
           </button>
         </div>
       </div>
 
-      <div className="bg-[#111827]/40 border border-white/5 rounded-3xl overflow-hidden backdrop-blur-md">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto shadow-sm">
         {loading ? (
           <div className="p-20 flex justify-center"><Loader2 className="animate-spin text-primary" /></div>
         ) : (
           <table className="w-full text-left">
-            <thead className="bg-white/5 border-b border-white/5">
+            <thead className="bg-slate-900">
               <tr>
-                <th className="p-5 text-[10px] font-black uppercase text-slate-500 tracking-widest">Order</th>
-                <th className="p-5 text-[10px] font-black uppercase text-slate-500 tracking-widest">Items Summary</th>
-                <th className="p-5 text-[10px] font-black uppercase text-slate-500 text-right tracking-widest">Actions</th>
+                <th className="p-5 text-sm font-bold text-white">Order</th>
+                <th className="p-5 text-sm font-bold text-white">Items Summary</th>
+                <th className="p-5 text-sm font-bold text-white text-right">Actions</th>
               </tr>
             </thead>
-           <tbody className="divide-y divide-white/5">
+           <tbody className="divide-y divide-slate-200">
                 {history.map((order) => (
-                    <tr key={order.id} className="hover:bg-white/[0.02] transition-colors group">
-                    <td className="p-5 font-black text-lg text-white">#{order.id}</td>
-                    <td className="p-5 text-sm text-slate-400 italic">
+                    <tr key={order.id} className="hover:bg-slate-50 transition-colors group">
+                    <td className="p-5 font-black text-2xl text-slate-900">#{order.id}</td>
+                    <td className="p-5 text-base font-semibold text-slate-700">
                         {order.items?.map((i: any) => i.product?.name).join(', ')}
                     </td>
                     <td className="p-5 text-right flex justify-end gap-2">
                         {/* Preview Button */}
                         <button 
                         onClick={() => setSelectedOrder(order)}
-                        className="p-2.5 rounded-xl bg-white/5 text-slate-400 hover:bg-primary hover:text-black transition-all"
+                        className="p-2.5 rounded-xl bg-slate-900 text-white hover:bg-primary hover:text-slate-900 transition-all"
                         >
                         <Eye size={18} />
                         </button>
@@ -124,7 +125,7 @@ export const KitchenHistory = () => {
                         {/* Re-open Button - Ab yeh functional hai */}
                         <button 
                         onClick={() => handleReopen(order.id)}
-                        className="p-2.5 rounded-xl bg-white/5 text-slate-400 hover:bg-orange-500 hover:text-white transition-all shadow-lg"
+                        className="p-2.5 rounded-xl bg-primary text-slate-900 hover:bg-slate-900 hover:text-white transition-all"
                         title="Move back to Active Kitchen"
                         >
                         <RotateCcw size={18} />

@@ -16,7 +16,7 @@ export const InventoryTable = ({ inventory, onAction, onEdit, onDelete }: Props)
       <div className="px-8 py-8 border-b border-slate-50 bg-slate-50/30 flex justify-between items-center">
         <div className="space-y-1">
           <h3 className="font-black text-xl uppercase tracking-tighter text-slate-800 italic">
-            Store <span className="text-indigo-600">Inventory</span>
+            Store <span className="text-primary">Inventory</span>
           </h3>
           <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Real-time Stock Tracking</p>
         </div>
@@ -43,7 +43,7 @@ export const InventoryTable = ({ inventory, onAction, onEdit, onDelete }: Props)
               {/* Opening Stock (Grayish for background record) */}
               <th className="px-6 py-6 text-center bg-slate-50/50">Opening</th>
               {/* Current Stock (Indigo for primary focus) */}
-              <th className="px-6 py-6 text-center text-indigo-600 bg-indigo-50/30">Current Balance</th>
+              <th className="px-6 py-6 text-center text-slate-900 bg-primary/10">Current Balance</th>
               <th className="px-6 py-6">Status</th>
               <th className="px-8 py-6 text-right">Actions</th>
             </tr>

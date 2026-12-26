@@ -93,10 +93,10 @@ export default function Inventory() {
       <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 px-2">
         <div className="space-y-2">
           <h1 className="text-3xl md:text-5xl font-black tracking-tighter text-slate-900 uppercase italic">
-            Inventory <span className="text-indigo-600">&</span> Stock
+            Inventory <span className="text-primary">&</span> Stock
           </h1>
           <p className="text-slate-500 font-bold flex items-center gap-2 text-xs uppercase tracking-[0.2em]">
-            <MapPin size={14} className="text-indigo-600" /> Faisalabad Kitchen Hub
+            <MapPin size={14} className="text-primary" /> Faisalabad Kitchen Hub
           </p>
         </div>
 
@@ -108,7 +108,7 @@ export default function Inventory() {
             onClick={() => { setSelectedItem(null); setIsAddModalOpen(true); }} 
             className="flex-1 px-8 py-4 bg-slate-900 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-2xl shadow-2xl hover:bg-black transition-all"
           >
-            <Plus size={20} className="text-indigo-400 mr-2 inline" /> Register New Item
+            <Plus size={20} className="text-primary mr-2 inline" /> Register New Item
           </button>
         </div>
       </div>
@@ -118,7 +118,7 @@ export default function Inventory() {
       <div className="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm overflow-hidden">
         {loading && inventory.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-20 gap-4">
-            <Loader2 className="animate-spin text-indigo-600" size={40} />
+            <Loader2 className="animate-spin text-primary" size={40} />
             <p className="font-black text-slate-300 uppercase text-xs tracking-widest">Syncing Data...</p>
           </div>
         ) : (

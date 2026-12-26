@@ -14,14 +14,14 @@ export default function OccupiedList({ tables, onSelectTable, selectedId }: Occu
   if (activeTables.length === 0) return null;
 
   return (
-    <div className="mb-8">
+    <div className="mb-4 lg:mb-6">
       <div className="flex items-center justify-between mb-3 px-1">
         <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
           Active Sessions ({activeTables.length})
         </h3>
       </div>
       
-      <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide -mx-1 px-1">
+      <div className="flex gap-3 sm:gap-4 overflow-x-auto pb-3 no-scrollbar -mx-1 px-1">
         {activeTables.map((table) => {
           const isSelected = selectedId === table.id;
           const isMerged = table.merge_id !== null;
@@ -30,7 +30,7 @@ export default function OccupiedList({ tables, onSelectTable, selectedId }: Occu
             <button
               key={table.id}
               onClick={() => onSelectTable(table)}
-              className={`flex-shrink-0 min-w-[160px] p-4 rounded-[1.5rem] border-2 text-left transition-all duration-300 active:scale-95 ${
+              className={`flex-shrink-0 min-w-[140px] sm:min-w-[160px] p-4 rounded-[1.5rem] border-2 text-left transition-all duration-300 active:scale-95 ${
                 isSelected 
                   ? 'bg-slate-900 border-slate-900 text-white shadow-2xl shadow-slate-200' 
                   : isMerged
