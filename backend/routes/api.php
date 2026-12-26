@@ -66,7 +66,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('can:view-floor-plan')->group(function () {
         Route::get('floors', [FloorController::class, 'index']);
         Route::get('tables', [TablesController::class, 'index']);
-        Route::get('table/{id}', [TableController::class, 'show']);
+        Route::get('tables/{id}', [TableController::class, 'show']);
     });
 
     // --- 5. Table Operations (Transfer/Merge/Split) ---
