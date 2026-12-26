@@ -41,7 +41,7 @@ export default function Reports() {
   const netProfit = totalSales * 0.75;
 
   return (
-    <div className="space-y-8 pb-10">
+    <div className="min-h-full flex flex-col gap-8">
       {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div className="space-y-2">
@@ -131,8 +131,8 @@ export default function Reports() {
         </div>
       </div>
 
-      <footer className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 text-center md:text-left">
-        <p>© 2026 VELO DINE</p>
+      <footer className="mt-auto pt-5 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-3 text-xs font-bold uppercase tracking-wider text-slate-500 text-center md:text-left">
+        <p className="text-xs text-slate-500">© 2026 VELO DINE</p>
         <div className="flex gap-4 md:gap-8">
           <a className="hover:text-primary transition-colors" href="#">Privacy</a>
           <a className="hover:text-primary transition-colors" href="#">Support</a>
