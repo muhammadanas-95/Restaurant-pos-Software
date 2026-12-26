@@ -13,6 +13,9 @@ class User extends Authenticatable
     use HasApiTokens, Notifiable;
     protected $fillable = ['name', 'email', 'password', 'role_id'];
 
+    // Never send these in API responses
+    protected $hidden = ['password', 'remember_token'];
+
     // User kis Role se belong karta hai
     public function role()
     {
