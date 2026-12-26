@@ -96,7 +96,7 @@ class TableOperationController extends Controller
 
             $groupId = $table->merge_id;
             $groupTables = ResturantTable::where('merge_id', $groupId)->orWhere('id', $groupId)->get();
-            $activeOrder = Order::where('table_id', $groupId)->where('status', 'pending')->first();
+            $activeOrder = Order::where('table_id', $groupId)->whereIn('status', ['pending', 'held'])->first();
 
             foreach ($groupTables as $t) {
                 $newStatus = ($activeOrder && $t->id === $groupId) ? 'occupied' : 'available';

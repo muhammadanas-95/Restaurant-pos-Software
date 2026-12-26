@@ -13,6 +13,11 @@ class TableController extends Controller
         return response()->json(ResturantTable::with('floor')->get());
     }
 
+    public function show($id)
+    {
+        return response()->json(ResturantTable::with('floor')->findOrFail($id));
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
