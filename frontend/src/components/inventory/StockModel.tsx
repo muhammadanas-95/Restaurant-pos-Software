@@ -106,10 +106,10 @@ export const StockModel = ({ isOpen, onClose, onRefresh, item, editData }: Props
         <div className="px-8 py-10 bg-slate-900 text-white flex justify-between items-center">
           <div className="space-y-1">
             <h3 className="text-2xl font-black italic uppercase">
-              {activeData ? 'Update' : 'New'} <span className="text-indigo-400">Inventory</span>
+              {activeData ? 'Update' : 'New'} <span className="text-primary">Inventory</span>
             </h3>
           </div>
-          <button onClick={onClose} className="p-3 bg-white/10 rounded-2xl hover:bg-indigo-500 transition-all">
+          <button onClick={onClose} className="p-3 bg-white/10 rounded-2xl hover:bg-primary transition-all">
             <X size={24} />
           </button>
         </div>
@@ -119,13 +119,13 @@ export const StockModel = ({ isOpen, onClose, onRefresh, item, editData }: Props
             
             <div className="md:col-span-2">
               <label className="text-[10px] font-black uppercase text-slate-400 mb-2 block">Material Name</label>
-              <input required className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-4 focus:border-indigo-500 outline-none font-bold"
+              <input required className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-4 focus:border-primary outline-none font-bold"
                 value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} />
             </div>
 
             <div className="relative">
               <label className="text-[10px] font-black uppercase text-slate-400 mb-2 block">Category</label>
-              <select required className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-4 focus:border-indigo-500 outline-none font-bold appearance-none"
+              <select required className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-4 focus:border-primary outline-none font-bold appearance-none"
                 value={formData.category_id} onChange={(e) => setFormData({...formData, category_id: e.target.value})}>
                 <option value="">Select Category</option>
                 {categories.map(cat => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
@@ -135,7 +135,7 @@ export const StockModel = ({ isOpen, onClose, onRefresh, item, editData }: Props
 
             <div className="relative">
               <label className="text-[10px] font-black uppercase text-slate-400 mb-2 block">Supplier</label>
-              <select required className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-4 focus:border-indigo-500 outline-none font-bold appearance-none"
+              <select required className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-6 py-4 focus:border-primary outline-none font-bold appearance-none"
                 value={formData.supplier_id} onChange={(e) => setFormData({...formData, supplier_id: e.target.value})}>
                 <option value="">Select Vendor</option>
                 {suppliers.map(sup => <option key={sup.id} value={sup.id}>{sup.name}</option>)}

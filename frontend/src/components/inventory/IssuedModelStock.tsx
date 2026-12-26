@@ -48,11 +48,11 @@ const handleConfirm = async (e: React.MouseEvent) => {
         {/* Header */}
         <div className="px-10 py-10 bg-slate-900 text-white relative">
           <div className="flex items-center gap-4">
-             <div className="p-3 bg-indigo-500 rounded-2xl shadow-lg">
+             <div className="p-3 bg-primary rounded-2xl shadow-lg">
                <ChefHat size={28} className="text-white" />
              </div>
              <div>
-               <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white">Kitchen <span className="text-indigo-400">Transfer</span></h3>
+               <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white">Kitchen <span className="text-primary">Transfer</span></h3>
                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Protocol Active</p>
              </div>
           </div>
@@ -68,10 +68,10 @@ const handleConfirm = async (e: React.MouseEvent) => {
               <p className="text-[9px] font-black text-slate-400 uppercase mb-1">Item</p>
               <p className="font-black text-slate-800 uppercase italic truncate">{item.name}</p>
             </div>
-            <ArrowRightLeft className="text-indigo-500" size={18} />
+            <ArrowRightLeft className="text-primary" size={18} />
             <div className="text-center flex-1">
-              <p className="text-[9px] font-black text-indigo-400 uppercase mb-1">Available</p>
-              <p className="font-black text-indigo-600 text-lg">{available} <span className="text-[10px]">{item.unit}</span></p>
+              <p className="text-[9px] font-black text-primary uppercase mb-1">Available</p>
+              <p className="font-black text-slate-900 text-lg">{available} <span className="text-[10px]">{item.unit}</span></p>
             </div>
           </div>
 
@@ -84,7 +84,7 @@ const handleConfirm = async (e: React.MouseEvent) => {
                 onChange={(e) => setAmount(e.target.value)}
                 disabled={isSubmitting}
                 className={`w-full px-8 py-6 rounded-[2rem] border-2 font-black text-3xl outline-none ${
-                  (numAmount > available || (amount !== '' && numAmount <= 0)) ? 'border-rose-500 bg-rose-50 text-rose-600' : 'border-slate-100 focus:border-indigo-500 text-slate-800 bg-slate-50'
+                  (numAmount > available || (amount !== '' && numAmount <= 0)) ? 'border-rose-500 bg-rose-50 text-rose-600' : 'border-slate-100 focus:border-primary text-slate-800 bg-slate-50'
                 }`}
               />
             </div>
@@ -94,7 +94,7 @@ const handleConfirm = async (e: React.MouseEvent) => {
                 rows={2} value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 disabled={isSubmitting}
-                className="w-full px-8 py-5 rounded-[2rem] border-2 border-slate-100 focus:border-indigo-500 outline-none font-bold bg-slate-50 resize-none"
+                className="w-full px-8 py-5 rounded-[2rem] border-2 border-slate-100 focus:border-primary outline-none font-bold bg-slate-50 resize-none"
               />
             </div>
           </div>
@@ -103,7 +103,7 @@ const handleConfirm = async (e: React.MouseEvent) => {
             type="button"
             onClick={handleConfirm}
             disabled={isInvalid}
-            className="w-full py-7 bg-slate-900 text-white rounded-[2.5rem] font-black uppercase tracking-widest hover:bg-indigo-600 disabled:opacity-30 transition-all flex items-center justify-center gap-3 shadow-xl active:scale-95"
+            className="w-full py-7 bg-slate-900 text-white rounded-[2.5rem] font-black uppercase tracking-widest hover:bg-primary disabled:opacity-30 transition-all flex items-center justify-center gap-3 shadow-xl active:scale-95"
           >
             {isSubmitting ? <><Loader2 className="animate-spin" size={20} /> Processing...</> : 'Authorize Transfer'}
           </button>
