@@ -11,7 +11,14 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('orders', function (Blueprint $table) {
+        // MySQL refuses the type change while the foreign key exists
+        $hasForeignKey = collect(Schema::getForeignKeys('orders'))
+            ->contains(fn ($key) => $key['columns'] === ['merged_into_table_id']);
+
+        Schema::table('orders', function (Blueprint $table) use ($hasForeignKey) {
+            if ($hasForeignKey) {
+                $table->dropForeign(['merged_into_table_id']);
+            }
             $table->string('merged_into_table_id')->nullable()->change();
         });
     }
