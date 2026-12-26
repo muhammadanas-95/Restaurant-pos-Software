@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use App\Models\Permission;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,18 +15,13 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Super Admin Account
-        User::create([
-            'name' => 'Admin User',
-            'email' => 'admin@restopos.com',
-            'password' => Hash::make('admin123'), // Login password: admin123
-        ]);
+        $role = Role::where('role_name', 'ADMIN')->firstOrFail();
 
-        // 2. Manager Account (Optional testing ke liye)
-        User::create([
-            'name' => 'Manager Account',
-            'email' => 'manager@restopos.com',
-            'password' => Hash::make('password123'),
-        ]);
+        // Local development account only. Access is checked per user, so grant every permission here.
+        $admin = User::firstOrCreate(
+            ['email' => 'admin@restopos.com'],
+            ['name' => 'Admin User', 'password' => Hash::make('admin123'), 'role_id' => $role->id]
+        );
+        $admin->permissions()->syncWithoutDetaching(Permission::pluck('id'));
     }
 }

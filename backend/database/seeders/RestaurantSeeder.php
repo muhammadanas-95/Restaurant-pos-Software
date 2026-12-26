@@ -15,27 +15,24 @@ class RestaurantSeeder extends Seeder
     public function run(): void
     {
         // 1. Create Floors
-        $f1 = Floor::create(['name' => 'Main Dining']);
-        $f2 = Floor::create(['name' => 'VIP Lounge']);
+        $f1 = Floor::firstOrCreate(['name' => 'Main Dining']);
+        $f2 = Floor::firstOrCreate(['name' => 'VIP Lounge']);
 
         // 2. Create Tables for Floor 1
-        ResturantTable::create([
-            'table_number' => '101',
+        ResturantTable::firstOrCreate(['table_number' => '101'], [
             'seating_capacity' => 4,
             'status' => 'available',
             'floor_id' => $f1->id
         ]);
 
-        ResturantTable::create([
-            'table_number' => '102',
+        ResturantTable::firstOrCreate(['table_number' => '102'], [
             'seating_capacity' => 2,
-            'status' => 'occupied',
+            'status' => 'available',
             'floor_id' => $f1->id
         ]);
 
         // 3. Create Tables for Floor 2
-        ResturantTable::create([
-            'table_number' => 'V-01',
+        ResturantTable::firstOrCreate(['table_number' => 'V-01'], [
             'seating_capacity' => 6,
             'status' => 'available',
             'floor_id' => $f2->id

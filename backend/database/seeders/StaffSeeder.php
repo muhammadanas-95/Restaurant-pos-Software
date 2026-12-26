@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\Staff;
+use App\Models\StaffRole;
 use Illuminate\Database\Seeder;
 
 class StaffSeeder extends Seeder
@@ -13,23 +14,21 @@ class StaffSeeder extends Seeder
      */
     public function run(): void
     {
-        // Sample Data for your Dashboard
-        Staff::create([
-            'name' => 'Sarah Jenkins',
-            'role' => 'Head Chef',
-            'email' => 'sarah.j@restopos.com',
-            'phone' => '+1 234 567 890',
-            'status' => 'On Shift',
-            'performance' => 4.8
-        ]);
+        // Sample data for the staff screen
+        $staff = [
+            ['Sarah Jenkins', 'Head Chef', 'sarah.j@restopos.com', '0300 0000001', 95000],
+            ['Marcus Chen', 'Floor Manager', 'marcus.c@restopos.com', '0300 0000002', 85000],
+        ];
 
-        Staff::create([
-            'name' => 'Marcus Chen',
-            'role' => 'Floor Manager',
-            'email' => 'marcus.c@restopos.com',
-            'phone' => '+1 234 567 891',
-            'status' => 'Off Duty',
-            'performance' => 4.5
-        ]);
+        foreach ($staff as [$name, $role, $email, $phone, $salary]) {
+            Staff::firstOrCreate(['email' => $email], [
+                'full_name' => $name,
+                'role_id' => StaffRole::firstOrCreate(['role_name' => $role])->id,
+                'phone_number' => $phone,
+                'status' => 'active',
+                'joining_date' => now()->toDateString(),
+                'salary' => $salary,
+            ]);
+        }
     }
 }

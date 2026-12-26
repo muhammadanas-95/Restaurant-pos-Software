@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use App\Models\Category;
 use App\Models\Product;
 
 class ProductSeeder extends Seeder
@@ -43,7 +44,10 @@ class ProductSeeder extends Seeder
         ];
 
         foreach ($products as $product) {
-            Product::create($product);
+            $category = Category::firstOrCreate(['name' => $product['category']]);
+            unset($product['category']);
+
+            Product::firstOrCreate(['name' => $product['name']], $product + ['category_id' => $category->id]);
         }
     }
 }
