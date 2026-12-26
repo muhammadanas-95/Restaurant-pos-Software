@@ -45,6 +45,7 @@
 
   /* Custom colors for ease of use */
   --color-primary-navy: var(--primary-navy);
+  --color-primary: var(--accent-gold);
   --color-accent-gold: var(--accent-gold);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);

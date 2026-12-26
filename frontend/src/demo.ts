@@ -18,6 +18,27 @@ const PERMISSIONS: Record<string, string[]> = {
   Staff: ['view-staff', 'add-staff', 'edit-staff', 'delete-staff'],
   Security: ['manage-permissions'],
 };
+// Demo menu photos, served by the Unsplash CDN (free Unsplash License).
+const PHOTOS: Record<string, string> = {
+  'Chicken Wings': '1608039755401-742074f0548d',
+  'Mozzarella Sticks': '1734774924912-dcbb467f8599',
+  'Classic Beef Burger': '1568901346375-23c9450c58cd',
+  'Chicken Karahi (Half)': '1603496987351-f84a3ba5ec85',
+  'Grilled Chicken Salad': '1666599028424-e316d4e34aa6',
+  'Chicken Tikka': '1727280376746-b89107a5b0df',
+  'Seekh Kebab (4 pcs)': '1708782341231-426344114ace',
+  'Malai Boti': '1781332150932-e4af32932ee9',
+  'Fresh Lime Soda': '1651993737174-6890c1daef5b',
+  'Iced Caramel Latte': '1527678357412-ef45dfbd9ecc',
+  'Doodh Patti': '1555251415-4716d9d0b8af',
+  'Chocolate Lava Cake': '1617305855058-336d24456869',
+  'Gulab Jamun': '1593701461250-d7b22dfd3a77',
+};
+// Zoom in on dishes that are small in the original photo.
+const PHOTO_CROP: Record<string, string> = { 'Gulab Jamun': 'focalpoint&fp-x=0.52&fp-y=0.48&fp-z=1.8' };
+const photoOf = (name: string) =>
+  `https://images.unsplash.com/photo-${PHOTOS[name]}?auto=format&fit=crop&w=640&h=480&q=75&crop=${PHOTO_CROP[name] ?? 'entropy'}`;
+
 const titleCase = (slug: string) => slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 const numbered = (rows: any[]) => rows.map((row, i) => ({ id: i + 1, ...row }));
 
@@ -42,7 +63,7 @@ function seed() {
     ['Grilled Chicken Salad', 780, 2], ['Chicken Tikka', 520, 3], ['Seekh Kebab (4 pcs)', 760, 3], ['Malai Boti', 890, 3],
     ['Fresh Lime Soda', 220, 4], ['Iced Caramel Latte', 480, 4], ['Doodh Patti', 150, 4], ['Chocolate Lava Cake', 560, 5], ['Gulab Jamun', 240, 5],
   ] as [string, number, number][]).map(([name, price, category_id]) => ({
-    name, price, category_id, is_deal: false, is_available: name !== 'Iced Caramel Latte', image: null,
+    name, price, category_id, is_deal: false, is_available: name !== 'Iced Caramel Latte', image: photoOf(name),
   })));
 
   const floors = numbered([{ name: 'Main Dining' }, { name: 'VIP Lounge' }]);
@@ -409,7 +430,7 @@ class ApiError extends Error {
   }
 }
 
-const DB_KEY = `${DEMO.key}-demo-db`;
+const DB_KEY = `${DEMO.key}-demo-db-v2`;
 let db: any;
 
 function loadDb() {
@@ -525,10 +546,10 @@ if (import.meta.env.VITE_DEMO === 'true') {
     return response;
   };
 
-  // Uploaded pictures are kept as data URLs, while the app prefixes every image with /storage/.
+  // Uploaded pictures are kept as data URLs and menu photos as https URLs, while the app prefixes every image with /storage/.
   const setAttribute = HTMLImageElement.prototype.setAttribute;
   HTMLImageElement.prototype.setAttribute = function (name: string, value: string) {
-    setAttribute.call(this, name, name === 'src' ? String(value).replace(/^\/storage\/data:/, 'data:') : value);
+    setAttribute.call(this, name, name === 'src' ? String(value).replace(/^\/storage\/(data:|https:)/, '$1') : value);
   };
   showNotice();
 }
