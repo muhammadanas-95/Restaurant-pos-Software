@@ -129,7 +129,11 @@ const newest = (rows: any[]) => [...rows].sort((a, b) => b.id - a.id);
 const isOpen = (order: any) => ['pending', 'held'].includes(order.status);
 
 const productView = (p: any) => ({ ...p, category: find(db.categories, p.category_id) });
-const tableView = (t: any) => ({ ...t, floor: find(db.floors, t.floor_id) });
+const tableView = (t: any) => ({
+  ...t,
+  floor: find(db.floors, t.floor_id),
+  order_started_at: openOrderFor(groupOf(t))?.created_at ?? null,
+});
 const orderView = (o: any) => ({
   ...o,
   items: o.items.map((item: any) => ({ ...item, order_id: o.id, product: find(db.products, item.product_id) })),

@@ -56,6 +56,7 @@ export interface ResturantTable {
   seating_capacity: number;
   status: 'available' | 'occupied' | 'reserved';
   floor_id: number;
+  order_started_at?: string | null;
   created_at?: string;
   updated_at?: string;
 }
