@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, ArrowRightLeft } from 'lucide-react';
 
 export default function TransferModal({ isOpen, onClose, selectedTable, availableTables, onTransfer }: any) {
   const [targetTableId, setTargetTableId] = useState<number | null>(null);
+
+  useEffect(() => { setTargetTableId(null); }, [isOpen]);
 
   if (!isOpen || !selectedTable) return null;
 

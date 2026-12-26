@@ -1,11 +1,28 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import { X, Divide, Users, Receipt } from 'lucide-react';
 
 export default function SplitBillModal({ isOpen, onClose, table, onSplit }: any) {
   const [parts, setParts] = useState(2);
-  
-  // Maan letay hain ke order ka total table object mein aa raha hai
-  const totalAmount = table?.current_order?.total_amount || 0;
+  const [order, setOrder] = useState<any>(null);
+  const [loading, setLoading] = useState(false);
+
+  // The tables API has no order details, so load the open order of this table (or its merged group).
+  const tableId = table?.merge_id || table?.id;
+  useEffect(() => {
+    if (!isOpen || !tableId) return;
+    let active = true;
+    setParts(2);
+    setOrder(null);
+    setLoading(true);
+    axios.get('http://127.0.0.1:8000/api/orders', { params: { table_id: tableId } })
+      .then(res => { if (active) setOrder(res.data || null); })
+      .catch(err => console.error('Split order error:', err))
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [isOpen, tableId]);
+
+  const totalAmount = Number(order?.total_amount || 0);
 
   if (!isOpen || !table) return null;
 
@@ -27,7 +44,8 @@ export default function SplitBillModal({ isOpen, onClose, table, onSplit }: any)
 
         <div className="bg-slate-50 p-6 rounded-[2rem] mb-8 text-center border-2 border-dashed border-slate-200">
           <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Total Amount</p>
-          <h2 className="text-4xl font-black text-slate-900">Rs. {totalAmount}</h2>
+          <h2 className="text-4xl font-black text-slate-900">Rs. {totalAmount.toFixed(2)}</h2>
+          {!order && <p className="text-sm font-semibold text-slate-500 mt-2">{loading ? 'Loading order...' : 'No open order on this table'}</p>}
         </div>
 
         <div className="space-y-6">
@@ -58,8 +76,9 @@ export default function SplitBillModal({ isOpen, onClose, table, onSplit }: any)
         </div>
 
         <button 
-          onClick={() => onSplit(table.current_order.id, parts)}
-          className="w-full mt-10 py-6 bg-slate-900 text-white rounded-[2rem] font-black uppercase text-xs tracking-[0.2em] flex items-center justify-center gap-3 hover:bg-emerald-600 transition-all shadow-xl active:scale-95"
+          onClick={() => onSplit(order.id, parts)}
+          disabled={!order}
+          className="w-full mt-10 py-6 bg-slate-900 text-white rounded-[2rem] font-black uppercase text-xs tracking-[0.2em] flex items-center justify-center gap-3 hover:bg-emerald-600 transition-all shadow-xl active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Receipt size={18} /> Confirm Split
         </button>

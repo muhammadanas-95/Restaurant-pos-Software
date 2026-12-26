@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, GitMerge } from 'lucide-react';
 
 export default function MergeModal({ isOpen, onClose, selectedTable, tables, onMerge }: any) {
   const [secondaryId, setSecondaryId] = useState<number | null>(null);
+
+  useEffect(() => { setSecondaryId(null); }, [isOpen]);
 
   if (!isOpen || !selectedTable) return null;
 
