@@ -13,7 +13,19 @@ class TablesController extends Controller
     public function index()
     {
         // 'floor' relationship ke sath tables mangwaein
-        return response()->json(ResturantTable::with('floor')->get(), 200);
+        $tables = ResturantTable::with('floor')->get();
+
+        // Floor plan timer: start time of the open order (merged tables share the primary table's order)
+        $startTimes = Order::whereIn('status', [Order::STATUS_PENDING, Order::STATUS_HELD])
+            ->whereNotNull('table_id')
+            ->latest()
+            ->pluck('created_at', 'table_id'); // latest first, so the oldest open order wins per table
+
+        foreach ($tables as $table) {
+            $table->order_started_at = $startTimes->get($table->merge_id ?? $table->id)?->toJSON();
+        }
+
+        return response()->json($tables, 200);
     }
 
     public function store(Request $request)
