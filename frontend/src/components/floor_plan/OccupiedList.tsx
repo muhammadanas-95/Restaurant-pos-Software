@@ -7,6 +7,16 @@ interface OccupiedListProps {
   selectedId?: number;
 }
 
+// Time since the table's order was placed. The floor plan refreshes every 10 seconds, which keeps it current.
+const elapsed = (startedAt?: string | null) => {
+  if (!startedAt) return 'No order';
+  const mins = Math.max(0, Math.floor((Date.now() - new Date(startedAt).getTime()) / 60000));
+  if (mins < 1) return 'Just now';
+  if (mins < 60) return `${mins} min${mins === 1 ? '' : 's'}`;
+  const hours = Math.floor(mins / 60);
+  return hours < 24 ? `${hours}h ${mins % 60}m` : `${Math.floor(hours / 24)}d ${hours % 24}h`;
+};
+
 export default function OccupiedList({ tables, onSelectTable, selectedId }: OccupiedListProps) {
   // Sirf occupied ya merged tables nikaalni hain
   const activeTables = tables.filter(t => t.status === 'occupied' || t.merge_id !== null);
@@ -49,7 +59,7 @@ export default function OccupiedList({ tables, onSelectTable, selectedId }: Occu
 
               <div className="flex items-center justify-between mt-auto">
                 <div className={`flex items-center gap-1 text-[9px] font-bold uppercase tracking-widest ${isSelected ? 'text-slate-400' : 'text-slate-400'}`}>
-                   <Clock size={10} /> 12 MINS
+                   <Clock size={10} /> {elapsed(table.order_started_at)}
                 </div>
                 {isMerged && (
                   <span className={`text-[8px] font-black px-2 py-0.5 rounded-full ${isSelected ? 'bg-purple-500/20 text-purple-200' : 'bg-purple-100 text-purple-600'}`}>
